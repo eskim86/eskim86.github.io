@@ -1,0 +1,66 @@
+cv:
+  name: Eunsoo Kim (김은수)
+  label: Postdoctoral Researcher
+  email: eskim86@skku.edu
+  website: https://eskim86.github.io
+  summary: Software security researcher working on malicious package detection, the security of LLM-generated code and AI agents, and program analysis.
+
+  sections:
+    Education:
+      - institution: Sungkyunkwan University
+        location: Suwon, Korea
+        area: Electrical and Computer Engineering
+        studyType: Ph.D.
+        start_date: 2018
+        end_date: 2026
+        highlights:
+          - "Thesis: A Study on Generative AI for Security Applications"
+      - institution: Sungkyunkwan University
+        location: Suwon, Korea
+        area: Electrical and Computer Engineering
+        studyType: M.S.
+        start_date: 2016
+        end_date: 2018
+        highlights:
+          - "Thesis: A Framework for Managing User-defined Security Policies to Support Network Security Functions"
+
+    Experience:
+      - company: Convergence Research Institute, Sungkyunkwan University
+        position: Postdoctoral Researcher
+        location: Suwon, Korea
+        start_date: 2026-03
+        end_date: present
+        highlights:
+          - Software supply chain security, LLM code generation, and security and privacy of AI agents
+
+    Awards:
+      - date: "2025"
+        title: Best Regular Paper Award
+        awarder: AICompS 2025
+        url: https://aicomps2025.conferenceservice.jp/award
+      - date: "2017"
+        title: Best Students Project Award
+        awarder: IETF-100 Hackathon
+      - date: "2017"
+        title: Best University Work Award
+        awarder: IETF-99 Hackathon
+      - date: "2016"
+        title: Best Group Award
+        awarder: IETF-97 Hackathon
+
+    Patents:
+      - bullet: "Method for obtaining features for inferring malicious apps (Korean patent, registered)"
+      - bullet: "Method for generating cyber security reports on an electronic device (Korean patent 10-2535251, registered)"
+      - bullet: "Blockchain-based identity management method and system (Korean patent 10-2457567, registered)"
+      - bullet: "Architecture for security management in network virtualization environments (Korean patent 10-1863236, registered)"
+
+    Standardization:
+      - bullet: "IETF I2NSF Consumer-Facing Interface YANG Data Model, 2016-2019 ([draft](https://datatracker.ietf.org/doc/draft-ietf-i2nsf-consumer-facing-interface-dm/))"
+
+    Skills:
+      - name: Research
+        icon: fa-solid fa-hashtag
+        keywords: [Static and dynamic program analysis, Malware analysis, LLM fine-tuning and evaluation, User studies]
+      - name: Programming
+        icon: fa-solid fa-hashtag
+        keywords: [Python, C, PHP, JavaScript]

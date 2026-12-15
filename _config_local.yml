@@ -1,0 +1,4 @@
+# Local preview only (ImageMagick is not installed on this PC). Not used by GitHub Actions.
+url: http://localhost:4001
+imagemagick:
+  enabled: false
