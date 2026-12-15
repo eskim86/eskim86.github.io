@@ -4,7 +4,7 @@
   }
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%93%9A&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://eskim86.github.io/news/2026-03-postdoc/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
-  </script> </head> <body class="fixed-top-nav "> <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"> <style>
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"> <style>
   :root {
     --site-font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   }
@@ -26,6 +26,83 @@
     font-weight: 400 !important;
   }
 </style> <style>
+  html:not([data-theme="dark"]) {
+    --global-theme-color: #1a6fdb;
+    --global-hover-color: #f0702e;
+    --global-footer-bg-color: transparent;
+    --global-footer-text-color: #6b7280;
+    --global-footer-link-color: #1a6fdb;
+    --first-author-bg: #fff8d6;
+  }
+  html[data-theme="dark"] {
+    --first-author-bg: #35311d;
+  }
+  html:not([data-theme="dark"]) body {
+    background: linear-gradient(#e3f1ff, #ffffff 460px) no-repeat #ffffff;
+  }
+  html:not([data-theme="dark"]) #navbar {
+    background-color: rgba(255, 255, 255, 0.88);
+    border-bottom: 0;
+    box-shadow: 0 1px 10px rgba(26, 111, 219, 0.12);
+  }
+  html:not([data-theme="dark"]) .news th {
+    color: var(--global-theme-color);
+  }
+  html body .profile img {
+    border: 5px solid var(--global-card-bg-color);
+  }
+  html body .profile .more-info {
+    text-align: center;
+  }
+  .publications ol.bibliography li > .row {
+    padding-top: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-radius: 10px;
+  }
+  .publications ol.bibliography li > .row.first-author {
+    background-color: var(--first-author-bg);
+  }
+  .publications ol.bibliography li .abbr abbr,
+  .publications ol.bibliography li .abbr abbr div {
+    color: #ffffff !important;
+  }
+  .publications ol.bibliography li .hidden:not(.open) {
+    border-color: transparent !important;
+  }
+  .publications .title a {
+    color: var(--global-theme-color);
+  }
+  .publications .title a:hover {
+    color: var(--global-hover-color);
+  }
+  @media (min-width: 576px) {
+    .publications ol.bibliography li > .row > .abbr {
+      flex: 0 0 23%;
+      max-width: 23%;
+    }
+    .publications ol.bibliography li > .row > .col-sm-8 {
+      flex: 0 0 77%;
+      max-width: 77%;
+    }
+  }
+</style> <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".publications ol.bibliography li > .row").forEach(function (row) {
+      var author = row.querySelector(".author");
+      var title = row.querySelector(".title");
+      if (author && author.textContent.trim().indexOf("Eunsoo Kim") === 0) row.classList.add("first-author");
+      var link = row.querySelector('.links a[href^="https://doi.org"], .links a[href*="ndss-symposium.org"]');
+      if (title && link && !title.querySelector("a")) {
+        var a = document.createElement("a");
+        a.href = link.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        while (title.firstChild) a.appendChild(title.firstChild);
+        title.appendChild(a);
+      }
+    });
+  });
+</script> <style>
   html:not([data-lang="ko"]) .i18n-ko,
   html[data-lang="ko"] .i18n-en {
     display: none !important;
@@ -122,7 +199,7 @@
       apply();
     });
   })();
-</script> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="i18n-ko font-weight-bold" lang="ko">김은수</span> <span class="i18n-en"> <span class="font-weight-bold">Eunsoo</span> Kim </span> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/"> <span class="i18n-en">about</span><span class="i18n-ko" lang="ko">소개</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/"> <span class="i18n-en">publications</span><span class="i18n-ko" lang="ko">논문</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/"> <span class="i18n-en">projects</span><span class="i18n-ko" lang="ko">연구</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/"> <span class="i18n-en">teaching</span><span class="i18n-ko" lang="ko">강의</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/"> <span class="i18n-en">CV</span><span class="i18n-ko" lang="ko">이력</span> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item"> <button id="lang-toggle" type="button"> <span class="nav-link"><span class="i18n-en" lang="ko">한국어</span><span class="i18n-ko" lang="en">English</span></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">2026 03 Postdoc</h1> <p class="post-meta"> Created on March 01, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </p> </header> <article class="post-content"> <div id="markdown-content"> <p>I joined the Convergence Research Institute at Sungkyunkwan University as a postdoctoral researcher.</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Eunsoo Kim. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+</script> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="i18n-ko font-weight-bold" lang="ko">김은수</span> <span class="i18n-en"> <span class="font-weight-bold">Eunsoo</span> Kim </span> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/"> <span class="i18n-en">About</span><span class="i18n-ko" lang="ko">소개</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/"> <span class="i18n-en">Publications</span><span class="i18n-ko" lang="ko">논문</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/"> <span class="i18n-en">Projects</span><span class="i18n-ko" lang="ko">연구</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/"> <span class="i18n-en">Teaching</span><span class="i18n-ko" lang="ko">강의</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/"> <span class="i18n-en">CV</span><span class="i18n-ko" lang="ko">이력</span> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">Ctrl K <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item"> <button id="lang-toggle" type="button"> <span class="nav-link"><span class="i18n-en" lang="ko">한국어</span><span class="i18n-ko" lang="en">English</span></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">2026 03 Postdoc</h1> <p class="post-meta"> Created on March 01, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </p> </header> <article class="post-content"> <div id="markdown-content"> <p>I joined the Convergence Research Institute at Sungkyunkwan University as a postdoctoral researcher.</p> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Eunsoo Kim. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
@@ -135,27 +212,27 @@ const ninja = document.querySelector('ninja-keys');
 // add the home and posts menu items
 ninja.data = [{
     id: "nav-about",
-    title: "about",
+    title: "About",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
   },{id: "nav-publications",
-          title: "publications",
-          description: "Newest first, for those who prefer to read backwards.",
+          title: "Publications",
+          description: "Newest first, for those who prefer to read backwards. First-author papers are highlighted.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
         },{id: "nav-projects",
-          title: "projects",
+          title: "Projects",
           description: "Research topics, with papers to show for them.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
           },
         },{id: "nav-teaching",
-          title: "teaching",
+          title: "Teaching",
           description: "Courses I have helped teach.",
           section: "Navigation",
           handler: () => {
