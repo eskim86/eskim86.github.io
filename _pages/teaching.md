@@ -2,7 +2,7 @@
 layout: page
 permalink: /teaching/
 title: teaching
-description: Courses I have assisted.
+description: Courses I have helped teach.
 nav: true
 nav_order: 4
 ---

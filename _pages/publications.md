@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Newest first.
+description: Newest first, for those who prefer to read backwards.
 nav: true
 nav_order: 1
 ---

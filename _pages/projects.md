@@ -2,7 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Research topics and the papers behind them.
+description: Research topics, with papers to show for them.
 nav: true
 nav_order: 2
 display_categories:
