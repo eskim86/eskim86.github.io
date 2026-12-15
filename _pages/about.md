@@ -3,8 +3,8 @@ layout: about
 title: about
 title_ko: 소개
 permalink: /
-subtitle: Postdoctoral Researcher, <a href='https://seclab.skku.edu/'>SecLab</a>, Sungkyunkwan University &middot; 김은수
-subtitle_ko: 성균관대학교 <a href='https://seclab.skku.edu/'>SecLab</a> 박사후연구원 &middot; Eunsoo Kim
+subtitle: Postdoctoral Researcher, <a href='https://seclab.skku.edu/'>SecLab</a>, Sungkyunkwan University (김은수)
+subtitle_ko: 성균관대학교 <a href='https://seclab.skku.edu/'>SecLab</a> 박사후연구원 (Eunsoo Kim)
 
 profile:
   align: right

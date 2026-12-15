@@ -1,0 +1,30 @@
+{% comment %}
+  Site font: Pretendard (SIL Open Font License), one family for Korean and English.
+  To change it, change the link and the name in --site-font.
+{% endcomment %}
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+>
+<style>
+  :root {
+    --site-font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  html body,
+  html body .profile .more-info {
+    font-family: var(--site-font);
+    font-weight: 400;
+  }
+  html body h1,
+  html body h2,
+  html body h3,
+  html body h4 {
+    font-family: var(--site-font);
+    font-weight: 600;
+  }
+  html body .nav-link,
+  html body .font-weight-light,
+  html body .font-weight-lighter {
+    font-weight: 400 !important;
+  }
+</style>
