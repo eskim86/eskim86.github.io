@@ -6,6 +6,7 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Eunsoo
 middle_name:
 last_name: Kim
+name_ko: 김은수 # shown as the title in Korean
 contact_note: >
   Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"

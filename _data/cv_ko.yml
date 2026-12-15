@@ -1,0 +1,39 @@
+# Korean text for the CV page: "English text in cv.yml": "한국어".
+# Text that is not listed here stays in English. If you change cv.yml, change the same line here.
+CV: 이력
+Education, experience, awards and patents.: 학력, 경력, 수상, 특허.
+Contact Information: 연락처
+Name: 이름
+Eunsoo Kim (김은수): 김은수 (Eunsoo Kim)
+Professional Title: 직함
+Postdoctoral Researcher: 박사후연구원
+Email: 이메일
+Website: 웹사이트
+Professional Summary: 소개
+Software security researcher working on malicious package detection, the security of LLM-generated code and AI agents, and program analysis.: 악성 패키지 탐지, LLM이 생성한 코드와 AI 에이전트의 보안, 프로그램 분석을 연구하는 소프트웨어 보안 연구자입니다.
+Experience: 경력
+Convergence Research Institute, Sungkyunkwan University: 성균관대학교 컨버젼스연구소
+Software supply chain security, LLM code generation, and security and privacy of AI agents: 소프트웨어 공급망 보안, LLM 코드 생성, AI 에이전트의 보안과 프라이버시
+"2026 - present": "2026 - 현재"
+Suwon, Korea: 수원
+Education: 학력
+Ph.D.: 박사
+M.S.: 석사
+Sungkyunkwan University: 성균관대학교
+Electrical and Computer Engineering: 전자전기컴퓨터공학
+"Thesis: A Study on Generative AI for Security Applications": "학위논문: A Study on Generative AI for Security Applications"
+"Thesis: A Framework for Managing User-defined Security Policies to Support Network Security Functions": "학위논문: A Framework for Managing User-defined Security Policies to Support Network Security Functions"
+Awards: 수상
+Patents: 특허
+Method for obtaining features for inferring malicious apps (Korean patent, registered): 악성 앱의 추론을 위한 피쳐를 획득하는 방법과 이의 연산 장치 및 기록 매체 (국내 특허 등록)
+Method for generating cyber security reports on an electronic device (Korean patent 10-2535251, registered): 전자 장치의 사이버 보안 리포트 생성 방법 (국내 특허 등록 10-2535251)
+Blockchain-based identity management method and system (Korean patent 10-2457567, registered): 블록체인 기반 아이디 관리 방법 및 시스템 (국내 특허 등록 10-2457567)
+Architecture for security management in network virtualization environments (Korean patent 10-1863236, registered): 네트워크 가상화 환경에서 보안 관리를 위한 구조 (국내 특허 등록 10-1863236)
+Standardization: 표준화
+Skills: 기술
+"Research:": "연구:"
+"Programming:": "프로그래밍:"
+"Static and dynamic program analysis,": "정적 및 동적 프로그램 분석,"
+"Malware analysis,": "악성코드 분석,"
+"LLM fine-tuning and evaluation,": "LLM 미세조정과 평가,"
+User studies: 사용자 연구

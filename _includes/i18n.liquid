@@ -1,0 +1,109 @@
+{% comment %}
+  English/Korean switch. Text in .i18n-en / .i18n-ko is shown for that language only.
+  The choice is kept in localStorage; "?lang=ko" or "?lang=en" in the address selects a language.
+  The CV is rendered by a plugin, so its text is swapped with the list in _data/cv_ko.yml.
+{% endcomment %}
+<style>
+  html:not([data-lang="ko"]) .i18n-ko,
+  html[data-lang="ko"] .i18n-en {
+    display: none !important;
+  }
+  /* The theme gives every span its own colour; keep the colour of the surrounding text. */
+  span.i18n-en,
+  span.i18n-ko {
+    color: inherit;
+  }
+  html[data-lang="ko"] body,
+  html[data-lang="ko"] .more-info {
+    font-family: Roboto, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  #lang-toggle {
+    padding: 0;
+    border: 0;
+    background-color: inherit;
+    color: var(--global-text-color);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #lang-toggle:hover .nav-link {
+    color: var(--global-hover-color);
+  }
+</style>
+{% if page.layout == 'cv' and site.data.cv_ko %}
+  <script type="application/json" id="i18n-cv">{{ site.data.cv_ko | jsonify }}</script>
+{% endif %}
+<script>
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try {
+      saved = localStorage.getItem("lang");
+    } catch (e) {}
+    var asked = new URLSearchParams(location.search).get("lang");
+    var lang = asked === "ko" || asked === "en" ? asked : saved === "ko" ? "ko" : "en";
+    var originals = new Map();
+    var words = null;
+
+    function save() {
+      try {
+        localStorage.setItem("lang", lang);
+      } catch (e) {}
+    }
+
+    function setRoot() {
+      root.setAttribute("data-lang", lang);
+      root.setAttribute("lang", lang);
+    }
+
+    function swapWords() {
+      if (!words) return;
+      document.querySelectorAll(".post, #toc-sidebar").forEach(function (area) {
+        var walker = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          var node = walker.currentNode;
+          var source = originals.has(node) ? originals.get(node) : node.nodeValue;
+          var key = source.replace(/\s+/g, " ").trim();
+          if (!Object.prototype.hasOwnProperty.call(words, key)) continue;
+          originals.set(node, source);
+          var next = lang === "ko" ? source.replace(source.trim(), function () { return words[key]; }) : source;
+          if (node.nodeValue !== next) node.nodeValue = next;
+        }
+      });
+    }
+
+    function apply() {
+      setRoot();
+      var button = document.getElementById("lang-toggle");
+      if (button) button.setAttribute("aria-label", lang === "ko" ? "Switch to English" : "한국어로 보기");
+      var filter = document.getElementById("bibsearch");
+      if (filter) filter.placeholder = lang === "ko" ? "검색어로 거르기" : "Type to filter";
+      swapWords();
+    }
+
+    setRoot();
+    if (asked === lang) save();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("lang-toggle").addEventListener("click", function () {
+        lang = lang === "ko" ? "en" : "ko";
+        save();
+        if (new URLSearchParams(location.search).has("lang")) {
+          var url = new URL(location.href);
+          url.searchParams.delete("lang");
+          history.replaceState(null, "", url);
+        }
+        apply();
+      });
+      apply();
+    });
+
+    // The CV waits for "load": the table of contents makes its links from the English headings.
+    window.addEventListener("load", function () {
+      var data = document.getElementById("i18n-cv");
+      if (data) words = JSON.parse(data.textContent);
+      apply();
+    });
+  })();
+</script>

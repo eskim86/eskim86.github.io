@@ -2,6 +2,7 @@
 layout: cv
 permalink: /cv/
 title: CV
+title_ko: 이력
 nav: true
 nav_order: 5
 cv_pdf: # add a PDF to assets/pdf/ and write its path here
