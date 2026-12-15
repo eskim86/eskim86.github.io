@@ -4,7 +4,106 @@
   }
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%93%9A&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://eskim86.github.io/projects/verbal-passwords/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
-  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Eunsoo</span> Kim </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Verbal Passwords</h1> <p class="post-description">Are spoken passwords easy to remember but hard to guess?</p> </header> <article> <p>Spoken passwords suit devices without a keyboard and users who find typing difficult. We ran two user studies (2,085 and 600 participants) and trained a passphrase guessing model to examine two rather different tasks: remembering a password and guessing someone else’s.</p> <ul> <li> <strong>Open Sesame! On the Security and Memorability of Verbal Passwords</strong>, IEEE S&amp;P 2025 (<a href="https://doi.org/10.1109/SP61157.2025.00130" rel="external nofollow noopener" target="_blank">DOI</a>)</li> <li>Guessing model: <a href="https://huggingface.co/eskim86/PassphraseGPT" rel="external nofollow noopener" target="_blank">PassphraseGPT</a> </li> </ul> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Eunsoo Kim. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  </script> </head> <body class="fixed-top-nav "> <style>
+  html:not([data-lang="ko"]) .i18n-ko,
+  html[data-lang="ko"] .i18n-en {
+    display: none !important;
+  }
+  /* The theme gives every span its own colour; keep the colour of the surrounding text. */
+  span.i18n-en,
+  span.i18n-ko {
+    color: inherit;
+  }
+  html[data-lang="ko"] body,
+  html[data-lang="ko"] .more-info {
+    font-family: Roboto, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  #lang-toggle {
+    padding: 0;
+    border: 0;
+    background-color: inherit;
+    color: var(--global-text-color);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #lang-toggle:hover .nav-link {
+    color: var(--global-hover-color);
+  }
+</style> <script>
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try {
+      saved = localStorage.getItem("lang");
+    } catch (e) {}
+    var asked = new URLSearchParams(location.search).get("lang");
+    var lang = asked === "ko" || asked === "en" ? asked : saved === "ko" ? "ko" : "en";
+    var originals = new Map();
+    var words = null;
+
+    function save() {
+      try {
+        localStorage.setItem("lang", lang);
+      } catch (e) {}
+    }
+
+    function setRoot() {
+      root.setAttribute("data-lang", lang);
+      root.setAttribute("lang", lang);
+    }
+
+    function swapWords() {
+      if (!words) return;
+      document.querySelectorAll(".post, #toc-sidebar").forEach(function (area) {
+        var walker = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          var node = walker.currentNode;
+          var source = originals.has(node) ? originals.get(node) : node.nodeValue;
+          var key = source.replace(/\s+/g, " ").trim();
+          if (!Object.prototype.hasOwnProperty.call(words, key)) continue;
+          originals.set(node, source);
+          var next = lang === "ko" ? source.replace(source.trim(), function () { return words[key]; }) : source;
+          if (node.nodeValue !== next) node.nodeValue = next;
+        }
+      });
+    }
+
+    function apply() {
+      setRoot();
+      var button = document.getElementById("lang-toggle");
+      if (button) button.setAttribute("aria-label", lang === "ko" ? "Switch to English" : "한국어로 보기");
+      var filter = document.getElementById("bibsearch");
+      if (filter) filter.placeholder = lang === "ko" ? "검색어로 거르기" : "Type to filter";
+      swapWords();
+    }
+
+    setRoot();
+    if (asked === lang) save();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("lang-toggle").addEventListener("click", function () {
+        lang = lang === "ko" ? "en" : "ko";
+        save();
+        if (new URLSearchParams(location.search).has("lang")) {
+          var url = new URL(location.href);
+          url.searchParams.delete("lang");
+          history.replaceState(null, "", url);
+        }
+        apply();
+      });
+      apply();
+    });
+
+    // The CV waits for "load": the table of contents makes its links from the English headings.
+    window.addEventListener("load", function () {
+      var data = document.getElementById("i18n-cv");
+      if (data) words = JSON.parse(data.textContent);
+      apply();
+    });
+  })();
+</script> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="i18n-ko font-weight-bold" lang="ko">김은수</span> <span class="i18n-en"> <span class="font-weight-bold">Eunsoo</span> Kim </span> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/"> <span class="i18n-en">about</span><span class="i18n-ko" lang="ko">소개</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/"> <span class="i18n-en">publications</span><span class="i18n-ko" lang="ko">논문</span> </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/"> <span class="i18n-en">projects</span><span class="i18n-ko" lang="ko">연구</span> <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/"> <span class="i18n-en">teaching</span><span class="i18n-ko" lang="ko">강의</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/"> <span class="i18n-en">CV</span><span class="i18n-ko" lang="ko">이력</span> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item"> <button id="lang-toggle" type="button"> <span class="nav-link"><span class="i18n-en" lang="ko">한국어</span><span class="i18n-ko" lang="en">English</span></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title"> <span class="i18n-en">Verbal Passwords</span><span class="i18n-ko" lang="ko">음성 비밀번호</span> </h1> <p class="post-description"><span class="i18n-en">Are spoken passwords easy to remember but hard to guess?</span><span class="i18n-ko" lang="ko">말로 하는 비밀번호는 외우기 쉽고 추측하기 어려울까?</span></p> </header> <article> <div class="i18n-en"> <p>Spoken passwords suit devices without a keyboard and users who find typing difficult. We ran two user studies (2,085 and 600 participants) and trained a passphrase guessing model to examine two rather different tasks: remembering a password and guessing someone else’s.</p> <ul> <li> <strong>Open Sesame! On the Security and Memorability of Verbal Passwords</strong>, IEEE S&amp;P 2025 (<a href="https://doi.org/10.1109/SP61157.2025.00130" rel="external nofollow noopener" target="_blank">DOI</a>)</li> <li>Guessing model: <a href="https://huggingface.co/eskim86/PassphraseGPT" rel="external nofollow noopener" target="_blank">PassphraseGPT</a> </li> </ul> </div> <div class="i18n-ko" lang="ko"> <p>말로 하는 비밀번호는 키보드가 없는 기기나 타이핑이 어려운 사용자에게 잘 맞습니다. 두 차례의 사용자 연구(2,085명, 600명)를 진행하고 패스프레이즈 추측 모델을 학습시켜, 꽤 다른 두 가지 일을 살펴봤습니다. 내 비밀번호를 기억하는 일과 남의 비밀번호를 맞히는 일입니다.</p> <ul> <li> <strong>Open Sesame! On the Security and Memorability of Verbal Passwords</strong>, IEEE S&amp;P 2025 (<a href="https://doi.org/10.1109/SP61157.2025.00130" rel="external nofollow noopener" target="_blank">DOI</a>)</li> <li>추측 모델: <a href="https://huggingface.co/eskim86/PassphraseGPT" rel="external nofollow noopener" target="_blank">PassphraseGPT</a> </li> </ul> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Eunsoo Kim. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
