@@ -32,10 +32,6 @@
     --global-footer-bg-color: transparent;
     --global-footer-text-color: #6b7280;
     --global-footer-link-color: #1a6fdb;
-    --first-author-bg: #fffbd0;
-  }
-  html[data-theme="dark"] {
-    --first-author-bg: #35311d;
   }
   html:not([data-theme="dark"]) #navbar {
     background-color: rgba(255, 255, 255, 0.94);
@@ -43,10 +39,6 @@
   }
   html:not([data-theme="dark"]) .news th {
     color: var(--global-theme-color);
-  }
-  .hl {
-    background-color: var(--first-author-bg);
-    padding: 0.05em 0.25em;
   }
 
   /* Home: text on the left, photo on the right, both centred on the same line */
@@ -127,9 +119,6 @@
     align-items: center;
     margin: 0;
     padding: 0.9rem 0;
-  }
-  .publications ol.bibliography li > .row.first-author {
-    background-color: var(--first-author-bg);
   }
   .publications ol.bibliography li > .row > .abbr {
     margin-bottom: 0;
@@ -239,9 +228,7 @@
       });
     }
     document.querySelectorAll(".publications ol.bibliography li > .row").forEach(function (row) {
-      var author = row.querySelector(".author");
       var title = row.querySelector(".title");
-      if (author && author.textContent.trim().indexOf("Eunsoo Kim") === 0) row.classList.add("first-author");
       var link = row.querySelector('.links a[href^="https://doi.org"], .links a[href*="ndss-symposium.org"]');
       if (title && link && !title.querySelector("a")) {
         var a = document.createElement("a");
@@ -370,7 +357,7 @@ ninja.data = [{
     },
   },{id: "nav-publications",
           title: "Publications",
-          description: "Publications in reverse chronological order. First-author papers are highlighted.",
+          description: "Publications in reverse chronological order.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
