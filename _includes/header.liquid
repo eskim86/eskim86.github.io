@@ -1,5 +1,6 @@
-{% comment %} Copied from al_folio_core 1.0.15; changed only for the font and the language switch (i18n). {% endcomment %}
+{% comment %} Copied from al_folio_core 1.0.15; changed only for the font, the colours and the language switch (i18n). {% endcomment %}
 {% include font.liquid %}
+{% include colors.liquid %}
 {% include i18n.liquid %}
 <header>
   <!-- Nav Bar -->
@@ -126,7 +127,7 @@
             <!-- Search -->
             <li class="nav-item">
               <button id="search-toggle" type="button" title="Search" aria-label="Open search">
-                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
+                <span class="nav-link">Ctrl K <i class="fa-solid fa-magnifying-glass"></i></span>
               </button>
             </li>
           {% endif %}

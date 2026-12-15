@@ -5,7 +5,7 @@ Personal research website, built with [Jekyll](https://jekyllrb.com/) and the [a
 | To change | Edit |
 | --- | --- |
 | Introduction, photo caption | `_pages/about.md` |
-| Photo | `assets/img/prof_pic.png` |
+| Photo | `assets/img/prof_pic.jpg` |
 | Papers | `_bibliography/papers.bib` |
 | CV | `_data/cv.yml` |
 | Email and profile links | `_data/socials.yml` |
@@ -14,6 +14,7 @@ Personal research website, built with [Jekyll](https://jekyllrb.com/) and the [a
 | Posts | `_posts/` (set `nav: true` in `_pages/blog.md` to show the blog in the menu) |
 | Teaching | `_pages/teaching.md` |
 | Korean text | next to the English in each file (`title_ko`, `text_ko`, `i18n-ko` block); CV: `_data/cv_ko.yml` |
+| Colours | `_includes/colors.liquid` |
 | Font | `_includes/font.liquid` |
 | Name, site address | `_config.yml` |
 

@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /teaching/
-title: teaching
+title: Teaching
 title_ko: 강의
 description: Courses I have helped teach.
 description_ko: 조교로 참여한 과목입니다.

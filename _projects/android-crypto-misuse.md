@@ -4,7 +4,7 @@ title: Cryptographic API Misuse in Android
 title_ko: Android 암호 API 오용
 description: "Context-aware static analysis of Android apps, because context matters"
 description_ko: "문맥을 고려하는 Android 앱 정적 분석, 문맥은 중요하니까요"
-img: assets/img/publication_preview/ccadroid.png
+img: assets/img/publication_preview/art_ccadroid.png
 importance: 6
 ---
 

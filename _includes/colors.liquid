@@ -1,0 +1,83 @@
+{% comment %}
+  Site colours. The theme's dark mode keeps its own colours.
+  First-author papers get the highlighted background automatically.
+{% endcomment %}
+<style>
+  html:not([data-theme="dark"]) {
+    --global-theme-color: #1a6fdb;
+    --global-hover-color: #f0702e;
+    --global-footer-bg-color: transparent;
+    --global-footer-text-color: #6b7280;
+    --global-footer-link-color: #1a6fdb;
+    --first-author-bg: #fff8d6;
+  }
+  html[data-theme="dark"] {
+    --first-author-bg: #35311d;
+  }
+  html:not([data-theme="dark"]) body {
+    background: linear-gradient(#e3f1ff, #ffffff 460px) no-repeat #ffffff;
+  }
+  html:not([data-theme="dark"]) #navbar {
+    background-color: rgba(255, 255, 255, 0.88);
+    border-bottom: 0;
+    box-shadow: 0 1px 10px rgba(26, 111, 219, 0.12);
+  }
+  html:not([data-theme="dark"]) .news th {
+    color: var(--global-theme-color);
+  }
+  html body .profile img {
+    border: 5px solid var(--global-card-bg-color);
+  }
+  html body .profile .more-info {
+    text-align: center;
+  }
+  .publications ol.bibliography li > .row {
+    padding-top: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-radius: 10px;
+  }
+  .publications ol.bibliography li > .row.first-author {
+    background-color: var(--first-author-bg);
+  }
+  .publications ol.bibliography li .abbr abbr,
+  .publications ol.bibliography li .abbr abbr div {
+    color: #ffffff !important;
+  }
+  .publications ol.bibliography li .hidden:not(.open) {
+    border-color: transparent !important;
+  }
+  .publications .title a {
+    color: var(--global-theme-color);
+  }
+  .publications .title a:hover {
+    color: var(--global-hover-color);
+  }
+  @media (min-width: 576px) {
+    .publications ol.bibliography li > .row > .abbr {
+      flex: 0 0 23%;
+      max-width: 23%;
+    }
+    .publications ol.bibliography li > .row > .col-sm-8 {
+      flex: 0 0 77%;
+      max-width: 77%;
+    }
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".publications ol.bibliography li > .row").forEach(function (row) {
+      var author = row.querySelector(".author");
+      var title = row.querySelector(".title");
+      if (author && author.textContent.trim().indexOf("{{ site.first_name }} {{ site.last_name }}") === 0) row.classList.add("first-author");
+      var link = row.querySelector('.links a[href^="https://doi.org"], .links a[href*="ndss-symposium.org"]');
+      if (title && link && !title.querySelector("a")) {
+        var a = document.createElement("a");
+        a.href = link.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        while (title.firstChild) a.appendChild(title.firstChild);
+        title.appendChild(a);
+      }
+    });
+  });
+</script>

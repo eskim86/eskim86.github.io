@@ -1,15 +1,15 @@
 ---
 layout: about
-title: about
+title: About
 title_ko: 소개
 permalink: /
-subtitle: Postdoctoral Researcher, <a href='https://seclab.skku.edu/'>SecLab</a>, Sungkyunkwan University (김은수)
-subtitle_ko: 성균관대학교 <a href='https://seclab.skku.edu/'>SecLab</a> 박사후연구원 (Eunsoo Kim)
+subtitle: Postdoctoral Researcher, <a href='https://seclab.skku.edu/'>SecLab</a>, Sungkyunkwan University
+subtitle_ko: 성균관대학교 <a href='https://seclab.skku.edu/'>SecLab</a> 박사후연구원
 
 profile:
   align: right
-  image: prof_pic.png
-  image_circular: false
+  image: prof_pic.jpg
+  image_circular: true
   more_info: >
     <p>Convergence Research Institute</p>
     <p>Sungkyunkwan University (SKKU)</p>
@@ -37,10 +37,10 @@ I am a postdoctoral researcher at the Convergence Research Institute, Sungkyunkw
 
 I work on software security, combining program analysis with large language models. Much of my research concerns software doing things we would rather it didn't. My current interests are:
 
-- **Software supply chain security**: detecting malicious packages in npm, PyPI and RubyGems
-- **Security of LLM-generated code and AI agents**: secure code generation, and privacy when the browsing is delegated but the privacy concerns are not
-- **Vulnerability and misuse detection**: static analysis of Android apps and privacy-preserving analysis of source code
-- **Authentication and threat intelligence**: passwords we speak rather than type, and whether shared threat data does much beyond being shared
+- **Software Supply Chain Security**: detecting malicious packages in npm, PyPI and RubyGems
+- **Security of LLM-Generated Code and AI Agents**: secure code generation, and privacy when the browsing is delegated but the privacy concerns are not
+- **Vulnerability and Misuse Detection**: static analysis of Android apps and privacy-preserving analysis of source code
+- **Authentication and Threat Intelligence**: passwords we speak rather than type, and whether shared threat data does much beyond being shared
 
 I report the malicious packages I find; several have earned a rather unflattering entry in the [OSV](https://osv.dev/) database.
 

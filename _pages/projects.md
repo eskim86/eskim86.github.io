@@ -1,6 +1,6 @@
 ---
 layout: page
-title: projects
+title: Projects
 title_ko: 연구
 permalink: /projects/
 description: Research topics, with papers to show for them.

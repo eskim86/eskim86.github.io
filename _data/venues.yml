@@ -1,38 +1,38 @@
 "NDSS":
-  color: "#8fb8ff"
+  color: "#d9541e"
 
 "IEEE S&P":
-  color: "#8fb8ff"
+  color: "#1a6fdb"
 
 "ACSAC":
-  color: "#8fb8ff"
+  color: "#0f9d8a"
 
-"AsiaCCS":
-  color: "#8fb8ff"
+"ASIA CCS":
+  color: "#7c4ddb"
 
 "Sensors":
-  color: "#8fdca8"
+  color: "#2f9e5b"
 
 "IEEE IoTM":
-  color: "#8fdca8"
+  color: "#2f9e5b"
 
 "IEEE ComMag":
-  color: "#8fdca8"
+  color: "#2f9e5b"
 
 "IEEE CEM":
-  color: "#8fdca8"
+  color: "#2f9e5b"
 
 "AICompS":
-  color: "#f0c08a"
+  color: "#8a6d3b"
 
 "CFI":
-  color: "#f0c08a"
+  color: "#8a6d3b"
 
 "IMCOM":
-  color: "#f0c08a"
+  color: "#8a6d3b"
 
 "WISA":
-  color: "#f0c08a"
+  color: "#8a6d3b"
 
 "ICSSA":
-  color: "#f0c08a"
+  color: "#8a6d3b"

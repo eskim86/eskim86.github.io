@@ -4,6 +4,7 @@ title: Software Supply Chain Security
 title_ko: 소프트웨어 공급망 보안
 description: "Finding unwelcome dependencies: malicious packages in npm, PyPI and RubyGems"
 description_ko: "반갑지 않은 의존성, npm, PyPI, RubyGems의 악성 패키지 찾기"
+img: assets/img/publication_preview/art_supply.png
 importance: 1
 ---
 

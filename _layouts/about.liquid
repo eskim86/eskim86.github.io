@@ -32,7 +32,7 @@ layout: default
           {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
       30vw, 95vw"{% endcapture %}
           {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
+            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt="Eunsoo Kim"
             cache_bust=true
           %}
         {% endif %}
@@ -48,7 +48,7 @@ layout: default
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit"><span class="i18n-en">news</span><span class="i18n-ko" lang="ko">소식</span></a>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit"><span class="i18n-en">News</span><span class="i18n-ko" lang="ko">소식</span></a>
       </h2>
       {% include news.liquid limit=true %}
     {% endif %}
@@ -56,7 +56,7 @@ layout: default
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
       <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit"><span class="i18n-en">latest posts</span><span class="i18n-ko" lang="ko">최근 글</span></a>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit"><span class="i18n-en">Latest Posts</span><span class="i18n-ko" lang="ko">최근 글</span></a>
       </h2>
       {% include latest_posts.liquid %}
     {% endif %}
@@ -64,7 +64,7 @@ layout: default
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit"><span class="i18n-en">selected publications</span><span class="i18n-ko" lang="ko">주요 논문</span></a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit"><span class="i18n-en">Selected Publications</span><span class="i18n-ko" lang="ko">주요 논문</span></a>
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}

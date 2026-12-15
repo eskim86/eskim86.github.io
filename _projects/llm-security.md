@@ -4,6 +4,7 @@ title: Security of LLM Code Generation and Agents
 title_ko: LLM 코드 생성과 에이전트의 보안
 description: "Secure code generation and agent browsing, privacy included"
 description_ko: "안전한 코드 생성과 에이전트 브라우징, 프라이버시 포함"
+img: assets/img/publication_preview/art_brave.png
 importance: 2
 ---
 

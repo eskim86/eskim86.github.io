@@ -4,7 +4,7 @@ title: Verbal Passwords
 title_ko: 음성 비밀번호
 description: "Are spoken passwords easy to remember but hard to guess?"
 description_ko: "말로 하는 비밀번호는 외우기 쉽고 추측하기 어려울까?"
-img: assets/img/publication_preview/sesame.png
+img: assets/img/publication_preview/art_sesame.png
 importance: 3
 ---
 
