@@ -2,15 +2,15 @@
 layout: page
 title: Security of LLM Code Generation and Agents
 title_ko: LLM 코드 생성과 에이전트의 보안
-description: "Secure code generation and agent browsing, privacy included"
-description_ko: "안전한 코드 생성과 에이전트 브라우징, 프라이버시 포함"
-img: assets/img/publication_preview/art_brave.png
+description: "Secure code generation and the privacy of browsing agents"
+description_ko: "안전한 코드 생성과 브라우징 에이전트의 프라이버시"
+img: assets/img/publication_preview/anim_brave.mp4
 importance: 2
 ---
 
 <div class="i18n-en" markdown="1">
 
-Code language models often produce vulnerable code, which is not quite the assistance we had in mind. Browsing agents act on behalf of their users. This work explores how to steer models toward secure code at inference time and what trackers learn when agents do the browsing.
+Code language models often generate vulnerable code, and AI agents that browse the web on behalf of users raise new privacy concerns. This project studies how to steer models toward secure code at inference time and how browsing agents affect users' exposure to web trackers.
 
 - **SAILS: Secure Activation-Based Inference-Time Latent Steering for Code Language Models**, NDSS 2027 (to appear)
 - **Brave New Browsing! Tracker Exposure under Browser-Agent Delegation**, ACSAC 2026
@@ -19,7 +19,7 @@ Code language models often produce vulnerable code, which is not quite the assis
 
 <div class="i18n-ko" lang="ko" markdown="1">
 
-코드 언어 모델은 취약한 코드를 자주 만듭니다. 우리가 기대한 도움은 아니었습니다. 한편 브라우징 에이전트는 사용자를 대신해 웹에서 움직입니다. 이 연구는 추론 시점에 모델을 안전한 코드 쪽으로 이끄는 방법과, 에이전트가 대신 브라우징할 때 트래커가 무엇을 알게 되는지를 다룹니다.
+코드 언어 모델은 취약한 코드를 생성하는 경우가 많고, 사용자를 대신해 웹을 탐색하는 AI 에이전트는 새로운 프라이버시 문제를 일으킵니다. 이 연구에서는 추론 단계에서 안전한 코드 생성을 유도하는 방법과, 브라우징 에이전트 사용에 따른 추적기 노출 문제를 다룹니다.
 
 - **SAILS: Secure Activation-Based Inference-Time Latent Steering for Code Language Models**, NDSS 2027 (게재 예정)
 - **Brave New Browsing! Tracker Exposure under Browser-Agent Delegation**, ACSAC 2026

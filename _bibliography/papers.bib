@@ -3,7 +3,9 @@
 
 @inproceedings{kim2027sails,
   abbr        = {NDSS},
-  preview     = {art_sails.png},
+  preview     = {anim_sails.mp4},
+  summary     = {An inference-time method that steers the internal activations of code language models toward secure code, without retraining.},
+  summary_ko  = {추론 단계에서 코드 언어 모델의 내부 활성값을 조정해, 재학습 없이 안전한 코드를 생성하도록 유도하는 방법입니다.},
   title       = {{SAILS}: Secure Activation-Based Inference-Time Latent Steering for Code Language Models},
   author      = {Lee, Kiho and Kim, Eunsoo and Kim, Hyoungshick},
   booktitle   = {Network and Distributed System Security Symposium (NDSS)},
@@ -16,7 +18,9 @@
 
 @inproceedings{lee2026brave,
   abbr        = {ACSAC},
-  preview     = {art_brave.png},
+  preview     = {anim_brave.mp4},
+  summary     = {A measurement study of tracker exposure when browsing is delegated to AI agents. Agents encountered more trackers than users browsing directly and accepted most cookie banners.},
+  summary_ko  = {AI 에이전트에게 웹 탐색을 맡겼을 때의 추적기 노출을 측정한 연구입니다. 사용자가 직접 탐색할 때보다 더 많은 추적기에 노출되었으며, 에이전트는 대부분의 쿠키 배너를 수락했습니다.},
   selected    = {true},
   title       = {Brave New Browsing! Tracker Exposure under Browser-Agent Delegation},
   author      = {Lee, Kiho and Lim, Chaejin and Kim, Eunsoo and Jin, Seyoung and Jin, Beomjin and Kim, Hyoungshick},
@@ -37,7 +41,9 @@
   pages       = {1475--1490},
   doi         = {10.1145/3779208.3807487},
   code        = {https://github.com/minwooklee/CCA-Droid},
-  preview     = {art_ccadroid.png},
+  preview     = {anim_ccadroid.mp4},
+  summary     = {A static analysis tool that detects cryptographic API misuse in Android apps. It traces keys and IVs back to their origins to find problems such as hardcoded keys and IV reuse.},
+  summary_ko  = {Android 앱의 암호 API 오용을 탐지하는 정적 분석 도구입니다. 키와 IV의 출처를 역추적하여 하드코딩된 키, IV 재사용 등의 문제를 찾아냅니다.},
   abstract    = {We present CCA-Droid, a static analysis tool designed to detect cryptographic misuse related to chosen-ciphertext attacks (CCA) and chosen-plaintext attacks (CPA). CCA-Droid utilizes three key techniques: domain-specific slicing optimization to reduce analysis noise, crypto-state-aware call graph construction to capture indirect data flows via member variables, and conditional constant propagation for improved path sensitivity. Our evaluation demonstrates that CCA-Droid achieves 100\% accuracy on CryptoAPI-Bench, surpassing CryptoGuard (72.3\%), and maintains 94.8\% accuracy on mutated code. Evaluations on the Ghera benchmark further confirm CCA-Droid's effectiveness, achieving 100\% recall and 81.8\% accuracy. On 16,284 real-world Android apps, CCA-Droid analyzed 96.4\%, significantly outperforming existing tools such as CryptoGuard (80.4\%) and QARK (40.0\%). It identified cryptographic vulnerabilities in 12,678 apps (77.9\%), with IV reuse, hardcoded keys, and missing authenticated encryption being the most prevalent issues.},
   bibtex_show = {true}
 }
@@ -52,14 +58,18 @@
   month       = jun,
   pages       = {1415--1430},
   doi         = {10.1145/3779208.3785415},
-  preview     = {art_ppvul.png},
+  preview     = {anim_ppvul.mp4},
+  summary     = {A vulnerability detection system that runs on homomorphically encrypted source code. The server learns neither the code nor the detection result.},
+  summary_ko  = {동형암호를 이용해 소스 코드를 암호화한 상태로 취약점을 탐지하는 시스템입니다. 서버는 소스 코드와 탐지 결과를 볼 수 없습니다.},
   abstract    = {Machine learning (ML) techniques show promise for vulnerability detection in source code, but outsourcing these tasks raises privacy concerns. This paper presents PP-Vul, the first privacy-preserving vulnerability detection system leveraging homomorphic encryption (HE) to enable computations on encrypted data, ensuring code confidentiality. PP-Vul employs an optimized convolutional neural network (CNN) architecture with the CodeT5+ embedding to balance accuracy and HE's computational overhead. On the VulCNN dataset, PP-Vul achieves an F1 score of 0.892, outperforming LineVul (0.889) and VulCNN (0.827), though falling short of AMPLE's near-perfect performance. On the BigVul dataset, PP-Vul achieves an F1 score of 0.888, below LineVul (0.919), yet still demonstrating reasonable performance and surpassing all other models under strong privacy guarantees. On the more challenging and realistic PrimeVul dataset, PP-Vul achieves an F1 score of 0.189, outperforming VulBERTa-CNN (0.042) and AMPLE (0.053), though trailing LineVul (0.318). These results highlight PP-Vul's effectiveness in privacy-preserving settings, even on large-scale, real-world data. Additionally, PP-Vul identified 34 unseen vulnerabilities across 10 widely-used open-source C/C++ projects without any retraining. Of these, 20 reports across 8 projects received responses from developers, with 15 vulnerabilities acknowledged and 5 patched, including critical issues like CWE-190, CWE-120, and CWE-787.},
   bibtex_show = {true}
 }
 
 @inproceedings{li2025finetuning,
   abbr        = {AICompS},
-  preview     = {art_supply.png},
+  preview     = {anim_supply.mp4},
+  summary     = {Extracts the behavior of a package during installation and execution, and uses a fine-tuned LLM to classify it as malicious or benign.},
+  summary_ko  = {패키지의 설치 및 실행 동작을 추출하고, 미세 조정한 LLM으로 악성 여부를 판별합니다.},
   title       = {Fine-Tuning Large Language Models for Malicious Package Detection},
   author      = {Li, Di and Kim, Eunsoo and Kim, Hyoungshick},
   booktitle   = {International Conference on Artificial Intelligence Computing and Systems (AICompS)},
@@ -81,7 +91,9 @@
   pages       = {720--739},
   doi         = {10.1109/SP61157.2025.00130},
   website     = {https://huggingface.co/eskim86/PassphraseGPT},
-  preview     = {art_sesame.png},
+  preview     = {anim_sesame.mp4},
+  summary     = {Two user studies on the security and memorability of verbal passwords. Freely chosen passwords were often guessable, but with a minimum word count and a blocklist they were both more secure and easier to remember than text passwords.},
+  summary_ko  = {음성 비밀번호의 안전성과 기억 용이성을 두 차례의 사용자 연구로 분석했습니다. 자유롭게 만든 비밀번호는 상당수가 추측 공격에 취약했지만, 최소 단어 수와 금지 문구 정책을 적용하면 텍스트 비밀번호보다 안전하고 기억하기도 쉬웠습니다.},
   selected    = {true},
   abstract    = {Despite extensive research on text passwords, the security and memorability of verbal passwords---spoken rather than typed---remain underexplored. Verbal passwords hold significant potential for scenarios where keyboard input is impractical (e.g., smart speakers, wearables, vehicles) or users have motor impairments that make typing difficult. Through two large-scale user studies, we assessed the viability of verbal passwords. In our first study (N = 2,085), freely chosen verbal passwords were found to have a limited guessing space, with 39.76\% cracked within one billion guesses. However, in our second study (n = 600), applying word count and blocklist policies for verbal password creation significantly enhanced verbal password performance, achieving better memorability and security than traditional text passwords. Specifically, 65.6\% of verbal password users (under the password creation policy using minimum word counts and a blocklist) successfully recalled their passwords in long-term tests, compared to 54.11\% for text passwords. Additionally, verbal passwords with enforced policies exhibited a lower crack rate (6.5\%) than text passwords (10.3\%). These findings highlight verbal passwords as a practical and secure alternative for contexts where text passwords are infeasible, offering strong memorability with robust resistance to guessing attacks.},
   bibtex_show = {true}
@@ -97,7 +109,9 @@
   doi         = {10.14722/ndss.2024.24228},
   html        = {https://www.ndss-symposium.org/ndss-paper/sharing-cyber-threat-intelligence-does-it-really-help/},
   code        = {https://github.com/SKKU-SecLab/CTI_Lense},
-  preview     = {art_cti.png},
+  preview     = {anim_cti.mp4},
+  summary     = {An empirical study of publicly shared STIX threat intelligence. Most of the shared data consists of malware signatures and URLs, and very little of it provides detection rules.},
+  summary_ko  = {공개 출처에서 공유되는 STIX 위협 정보의 실효성을 분석한 연구입니다. 대부분이 악성코드 시그니처와 URL이었으며, 탐지 규칙을 제공하는 데이터는 극히 적었습니다.},
   selected    = {true},
   abstract    = {The sharing of Cyber Threat Intelligence (CTI) across organizations is gaining traction, as it can automate threat analysis and improve security awareness. However, limited empirical studies exist on the prevalent types of cybersecurity threat data and their effectiveness in mitigating cyber attacks. We propose a framework named CTI-Lense to collect and analyze the volume, timeliness, coverage, and quality of Structured Threat Information eXpression (STIX) data, a de facto standard CTI format, from a list of publicly available CTI sources. We collected about 6 million STIX data objects from October 31, 2014 to April 10, 2023 from ten data sources and analyzed their characteristics. Our analysis reveals that STIX data sharing has steadily increased in recent years, but the volume of STIX data shared is still relatively low to cover all cyber threats. Additionally, only a few types of threat data objects have been shared, with malware signatures and URLs accounting for more than 90\% of the collected data. While URLs are usually shared promptly, with about 72\% of URLs shared earlier than or on the same day as VirusTotal, the sharing of malware signatures is significantly slower. Furthermore, we found that 19\% of the Threat actor data contained incorrect information, and only 0.09\% of the Indicator data provided security rules to detect cyber attacks. Based on our findings, we recommend practical considerations for effective and scalable STIX data sharing among organizations.},
   bibtex_show = {true}

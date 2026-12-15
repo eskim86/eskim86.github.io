@@ -9,62 +9,213 @@
     --global-footer-bg-color: transparent;
     --global-footer-text-color: #6b7280;
     --global-footer-link-color: #1a6fdb;
-    --first-author-bg: #fff8d6;
+    --first-author-bg: #fffbd0;
   }
   html[data-theme="dark"] {
     --first-author-bg: #35311d;
   }
-  html:not([data-theme="dark"]) body {
-    background: linear-gradient(#e3f1ff, #ffffff 460px) no-repeat #ffffff;
-  }
   html:not([data-theme="dark"]) #navbar {
-    background-color: rgba(255, 255, 255, 0.88);
+    background-color: rgba(255, 255, 255, 0.94);
     border-bottom: 0;
-    box-shadow: 0 1px 10px rgba(26, 111, 219, 0.12);
   }
   html:not([data-theme="dark"]) .news th {
     color: var(--global-theme-color);
   }
-  html body .profile img {
-    border: 5px solid var(--global-card-bg-color);
+  .hl {
+    background-color: var(--first-author-bg);
+    padding: 0.05em 0.25em;
   }
-  html body .profile .more-info {
+
+  /* Home: text on the left, photo on the right, both centred on the same line */
+  .home .hero {
+    display: flex;
+    align-items: center;
+    gap: 3.25rem;
+    margin: 0.5rem 0 2.75rem;
+  }
+  .home .hero-text {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .home .hero h1 {
     text-align: center;
+    font-size: 2.1rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+  }
+  .home .hero p {
+    margin-bottom: 1rem;
+  }
+  .home .hero-links {
+    text-align: center;
+    margin-bottom: 0 !important;
+  }
+  .home .hero-links a + a::before,
+  .publications .links a.btn + a.btn::before {
+    content: "/";
+    display: inline-block;
+    margin: 0 0.4em 0 0.1em;
+    color: var(--global-text-color-light);
+    font-weight: 400;
+  }
+  .home .hero-photo {
+    flex: 0 0 220px;
+  }
+  .home .hero-photo figure {
+    margin: 0;
+  }
+  .home .hero-photo img {
+    display: block;
+    width: 220px;
+    border: 1px solid var(--global-divider-color);
+  }
+  .home h2 {
+    font-size: 1.6rem;
+    margin: 0 0 0.7rem;
+  }
+  .home .all-papers {
+    margin: 0.5rem 0 2.5rem;
+  }
+  .home .publications {
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 575.98px) {
+    .home .hero {
+      flex-direction: column-reverse;
+      gap: 1.25rem;
+      margin-top: 0;
+    }
+    .home .hero-text {
+      flex: none;
+    }
+    .home .hero-photo {
+      flex: none;
+    }
+    .home .hero-photo img {
+      width: 160px;
+    }
+  }
+
+  /* Papers: moving picture on the left, plain text on the right */
+  .publications ol.bibliography li {
+    margin-bottom: 0.6rem;
   }
   .publications ol.bibliography li > .row {
-    padding-top: 0.8rem;
-    padding-bottom: 0.4rem;
-    border-radius: 10px;
+    align-items: center;
+    margin: 0;
+    padding: 0.9rem 0;
   }
   .publications ol.bibliography li > .row.first-author {
     background-color: var(--first-author-bg);
   }
+  .publications ol.bibliography li > .row > .abbr {
+    margin-bottom: 0;
+  }
+  .publications ol.bibliography li video.preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 4px;
+  }
+  /* Papers without a picture: the venue in quiet grey instead */
   .publications ol.bibliography li .abbr abbr,
   .publications ol.bibliography li .abbr abbr div {
-    color: #ffffff !important;
+    background: none !important;
+    color: var(--global-text-color-light) !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
   }
-  .publications ol.bibliography li .hidden:not(.open) {
-    border-color: transparent !important;
-  }
+  .publications .title,
   .publications .title a {
     color: var(--global-theme-color);
+    font-weight: 700;
+    line-height: 1.4;
   }
   .publications .title a:hover {
     color: var(--global-hover-color);
   }
+  .publications ol.bibliography li .author > em {
+    border-bottom: 0;
+    font-weight: 700;
+  }
+  .publications .venue-short,
+  .home .publications .venue-full {
+    display: none;
+  }
+  .home .publications .venue-short {
+    display: block;
+  }
+  .publications ol.bibliography li .links a.btn {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+    text-transform: none;
+    vertical-align: baseline;
+    background: none;
+    box-shadow: none;
+    color: var(--global-theme-color);
+  }
+  .publications ol.bibliography li .links a.btn:hover {
+    color: var(--global-hover-color);
+  }
+  .publications ol.bibliography li .links a.award.btn {
+    color: #d9541e;
+    font-weight: 700;
+  }
+  .publications .summary {
+    margin: 0.6rem 0 0;
+    line-height: 1.55;
+  }
+  .publications ol.bibliography li .hidden:not(.open) {
+    border-color: transparent !important;
+  }
   @media (min-width: 576px) {
     .publications ol.bibliography li > .row > .abbr {
-      flex: 0 0 23%;
-      max-width: 23%;
+      flex: 0 0 216px;
+      max-width: 216px;
+      padding: 0 14px;
     }
     .publications ol.bibliography li > .row > .col-sm-8 {
-      flex: 0 0 77%;
-      max-width: 77%;
+      flex: 1 1 0;
+      max-width: none;
+      min-width: 0;
+      padding: 0 14px 0 10px;
     }
+  }
+  @media (max-width: 575.98px) {
+    .publications ol.bibliography li > .row > .abbr {
+      margin-bottom: 0.8rem;
+    }
+    .publications ol.bibliography li video.preview {
+      max-width: 260px;
+      margin: 0 auto;
+    }
+  }
+  .projects .card-title {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  video.card-img-top {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
 </style>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("video[autoplay]").forEach(function (video) {
+        video.removeAttribute("autoplay");
+        video.pause();
+        video.controls = true;
+      });
+    }
     document.querySelectorAll(".publications ol.bibliography li > .row").forEach(function (row) {
       var author = row.querySelector(".author");
       var title = row.querySelector(".title");

@@ -3,8 +3,8 @@ layout: page
 title: Projects
 title_ko: 연구
 permalink: /projects/
-description: Research topics, with papers to show for them.
-description_ko: 연구 주제와, 그 증거로 남은 논문들.
+description: Research projects and related publications.
+description_ko: 연구 주제별 소개와 관련 논문입니다.
 nav: true
 nav_order: 2
 display_categories:
