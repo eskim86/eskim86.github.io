@@ -4,10 +4,6 @@ title: About
 title_ko: 소개
 permalink: /
 photo: prof_pic.jpg
-research: >
-  First-author papers are <span class="hl">highlighted</span>.
-research_ko: >
-  <span class="hl">노란 배경</span>은 제1저자 논문입니다.
 selected_papers: true
 
 announcements:

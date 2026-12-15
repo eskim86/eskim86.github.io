@@ -27,7 +27,6 @@ layout: default
   <article>
     {% if page.selected_papers %}
       <h2><span class="i18n-en">Selected Publications</span><span class="i18n-ko" lang="ko">주요 논문</span></h2>
-      <p><span class="i18n-en">{{ page.research }}</span><span class="i18n-ko" lang="ko">{{ page.research_ko }}</span></p>
       {% include selected_papers.liquid %}
       <p class="all-papers">
         <a href="{{ '/publications/' | relative_url }}"><span class="i18n-en">All publications</span><span class="i18n-ko" lang="ko">논문 전체 보기</span></a>
