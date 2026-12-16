@@ -38,6 +38,10 @@ cv:
         start_date: 2024
         end_date: present
         summary: Funded by IITP, South Korea
+      - name: Automated Reliable Source Code Generation from Natural Language Descriptions
+        start_date: 2023
+        end_date: 2025
+        summary: Funded by IITP, South Korea
       - name: AI Platform to Fully Adapt and Reflect Privacy-Policy Changes
         start_date: 2023
         end_date: 2024
@@ -46,12 +50,9 @@ cv:
         start_date: 2022
         end_date: 2024
         summary: Funded by IITP, South Korea
-      - name: Automated Reliable Source Code Generation from Natural Language Descriptions
-        start_date: 2022
-        end_date: 2023
-        summary: Funded by IITP, South Korea
       - name: Next Generation Intelligent and High Assurance System / Software Research
-        date: "2020"
+        start_date: 2018
+        end_date: 2020
         summary: Funded by IITP, South Korea
       - name: Cloud Based Security Intelligence Technology Development for the Customized Security Service Provisioning
         start_date: 2017
