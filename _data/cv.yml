@@ -33,6 +33,31 @@ cv:
         highlights:
           - Software supply chain security, LLM code generation, and security and privacy of AI agents
 
+    Projects:
+      - name: Development of Software Reliability Improvement Technology through Identification of Abnormal Open Sources and Automatic Application of DevSecOps
+        start_date: 2024
+        end_date: present
+        summary: Funded by IITP, South Korea
+      - name: AI Platform to Fully Adapt and Reflect Privacy-Policy Changes
+        start_date: 2023
+        end_date: 2024
+        summary: Funded by IITP, South Korea
+      - name: On-Device Voice Phishing Call Detection
+        start_date: 2022
+        end_date: 2024
+        summary: Funded by IITP, South Korea
+      - name: Automated Reliable Source Code Generation from Natural Language Descriptions
+        start_date: 2022
+        end_date: 2023
+        summary: Funded by IITP, South Korea
+      - name: Next Generation Intelligent and High Assurance System / Software Research
+        date: "2020"
+        summary: Funded by IITP, South Korea
+      - name: Cloud Based Security Intelligence Technology Development for the Customized Security Service Provisioning
+        start_date: 2017
+        end_date: 2018
+        summary: Funded by IITP, South Korea
+
     Awards:
       - date: "2025"
         title: Best Regular Paper Award

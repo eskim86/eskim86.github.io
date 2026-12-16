@@ -1,7 +1,21 @@
-{% comment %} Copied from al_folio_core 1.0.15; changed only for the font, the colours and the language switch (i18n). {% endcomment %}
+{% comment %} Copied from al_folio_core 1.0.15; changed only for the font, the colours, the language switch (i18n) and the game link. {% endcomment %}
 {% include font.liquid %}
 {% include colors.liquid %}
 {% include i18n.liquid %}
+<style>
+  #search-toggle .nav-link {
+    white-space: nowrap;
+  }
+  /* Narrow windows: only the search icon, so that the menu stays on one line. */
+  @media (min-width: 576px) and (max-width: 767px) {
+    #search-toggle .nav-link {
+      font-size: 0;
+    }
+    #search-toggle .nav-link i {
+      font-size: 1rem;
+    }
+  }
+</style>
 <header>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
@@ -123,6 +137,10 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          <!-- Game: a separate page without the site layout -->
+          <li class="nav-item">
+            <a class="nav-link" href="{{ '/game/' | relative_url }}"><span class="i18n-en">Game</span><span class="i18n-ko" lang="ko">게임</span></a>
+          </li>
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
