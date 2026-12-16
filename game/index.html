@@ -93,6 +93,7 @@ form .go{position:sticky;bottom:-24px;z-index:1}
   .result{padding:80px 18px 20px;gap:16px}
 }
 @media (prefers-reduced-motion:reduce){.dock{transition:none}.result{animation:none}}
+.ver{margin:-12px 0 18px;font-size:13px;color:#8fa5a8}
 </style>
 </head>
 <body>
@@ -100,6 +101,7 @@ form .go{position:sticky;bottom:-24px;z-index:1}
 
 <aside class="dock" id="dock">
   <h1>구슬 복불복</h1>
+  <p class="ver">버전 6 (용수철)</p>
   <form id="form">
     <div class="field">
       <label for="names">참가자</label>
@@ -171,7 +173,7 @@ form .go{position:sticky;bottom:-24px;z-index:1}
 
 <script>
 /* SIM-BEGIN : course and physics, no DOM */
-const R=.25, TOP=-40, TAU=Math.PI*2;
+const R=.25, TOP=-40, TAU=Math.PI*2, DROP=3.2; /* DROP: how far the goal lies below the first neck, room for the second paddle */
 const HEAD_L=[[8.9,TOP],[8.9,8.4],[1.9,18.6],[1.9,24.7],[9.4,28.6],[9.4,32.4],[1.1,39.4],[1.1,51.8],[7.8,56.5],[7.8,60.6],[8.9,61.7],[7.8,62.8]];
 const HEAD_R=[[15.9,TOP],[15.9,8.9],[9.1,19.1],[9.1,21.8],[16.9,25],[16.9,32.4],[23.1,37.1],[18.3,43.7],[18.3,53.7],[23.1,57],[23.1,60.6],[22,61.7],[23.1,62.8]];
 const HEAD_I=[[[12.3,36],[6.8,41.9],[6.8,47.9],[12.3,51.6]],[[14.1,36],[16.9,38.7],[14.1,41.4]]];
@@ -191,38 +193,39 @@ function headPieces(c){
   for(let i=0;i<5;i++){ const s=i%2?-1:1; c.bar(7.7+i*3.86,72.4,1.8,.12,s*.7,{spin:s*2.4}); }
 }
 function tailPieces(c){
-  const g=c.goal;
+  const g=c.goal-DROP;
   for(const y of [g-17.9,g-12.1]) for(let i=0;i<5;i++) c.bar(9.1+i*3.15,y,.27,.27,Math.PI/4);
   for(let i=0;i<4;i++) c.bar(10.67+i*3.15,g-15,.27,.27,Math.PI/4);
-  c.gate=c.bar(13.4,g-3.5,2,.15,0,{spin:-1.9});
+  /* two paddles at the neck, one from each side, both turning so the blade in the neck throws marbles back up */
+  c.gates=[c.bar(13.4,g-3.5,2,.15,0,{spin:-1.9}),c.bar(16.6,g+0.4,2,.15,Math.PI/2,{spin:1.9})];
 }
-const tail=(g)=>({l:[[7.8,g-10.9],[14.5,g-3.7],[14.5,g+5.5]],r:[[23.1,g-9.7],[15.5,g-3.7],[15.5,g+5.5]]});
+const tail=(g)=>({l:[[7.8,g-10.9],[14.5,g-3.7],[14.5,g+5.5+DROP]],r:[[23.1,g-9.7],[15.5,g-3.7],[15.5,g+5.5+DROP]]});
 const COURSES={
   classic(){
-    const g=106.5,t=tail(g),c=blank(g,[...HEAD_L,...t.l],[...HEAD_R,...t.r],HEAD_I);
+    const g=106.5,t=tail(g),c=blank(g+DROP,[...HEAD_L,...t.l],[...HEAD_R,...t.r],HEAD_I);
     headPieces(c); tailPieces(c); return c;
   },
   wild(){
     const g=198.5,t=tail(g);
     const lane=x=>[[x,101],[x-.6,103],[x-.6,123],[x,125],[x+.6,123],[x+.6,103]];
-    const c=blank(g,
+    const c=blank(g+DROP,
       [...HEAD_L,[7.8,76],[2,80.5],[2,126],[6,131],[6,146],[1.5,151],[1.5,163],[11.4,171],[11.4,176],[7.8,179],...t.l],
       [...HEAD_R,[23.1,76],[24,80.5],[24,126],[20,131],[20,146],[24.5,151],[24.5,163],[14.6,171],[14.6,176],[23.1,179],...t.r],
       [...HEAD_I,lane(8.8),lane(16.7)]);
     headPieces(c);
-    c.exits={a:{x:13.4,y:28.9},b:{x:15.4,y:78.2},c:{x:13,y:98.5},d:{x:13,y:128.6},e:{x:13,y:177.4}};
+    c.exits={a:{x:13.4,y:28.9},b:{x:15.4,y:78.2},c:{x:13,y:98.5},d:{x:13,y:128.6},e:{x:13,y:168.8}};
     /* 1: the split near the top. The left branch leads past the first hole */
-    c.hole(3.3,22.4,.42,1.9,20,['a','a','b']);
-    c.hole(4,47,.5,2.7,24,['a','b']);
+    c.hole(3.3,22.4,.42,2.3,60,['a','a','b']);
+    c.hole(4,47,.5,3.2,72,['a','b']);
     c.ball(15.3,48,.6,7);
     /* 2: bumper hall around a hole, then two windmills */
     for(const [x,y,r] of [[6,82,.8],[13,81.6,.8],[20,82,.8],[3.9,86.5,.7],[9.2,86,.8],[16.8,86,.8],[22.1,86.5,.7],[6.4,91,.8],[19.6,91,.8]]) c.ball(x,y,r,8.5);
-    c.hole(13,89.8,.6,3.6,26,['a','c','c']);
+    c.hole(13,89.8,.6,4.3,78,['a','c','c']);
     for(const [x,s] of [[8,2.3],[18,-2.3]]) for(const a of [0,Math.PI/2]) c.bar(x,95.6,1.7,.12,a,{spin:s});
     /* 3: three lanes. Left: fast boost straight at a hole. Middle: sliding floors. Right: slow, safe ramps */
     c.zones.push({x0:2.2,x1:8,y0:103,y1:112,ax:0,ay:20,on:()=>1});
     c.ball(3.3,114.8,.5,6); c.ball(6.9,114.8,.5,6);
-    c.hole(5.1,119.4,.6,3,26,['b','d']);
+    c.hole(5.1,119.4,.6,3.6,78,['b','d']);
     [105,109.5,114,118.5].forEach((y,i)=>c.bar(12.75,y,1.5,.14,i%2?.14:-.14,{move:(b,t)=>{b.x=12.75+1.85*Math.sin(t*(1.5+i*.17)+i*2.1);}}));
     [105,109,113,117,121].forEach((y,i)=>i%2?c.bar(21.75,y,2.35,.12,-.24):c.bar(19.5,y,2.35,.12,.24));
     /* 4: hammers, then jump pads that drop away once they have fired */
@@ -231,19 +234,20 @@ const COURSES={
       c.bar(x,134,2.1,.1,0,{move:(b,t)=>{const q=at(t);b.a=Math.PI/2-q;b.x=x+Math.sin(q)*2.2;b.y=131.8+Math.cos(q)*2.2;}});
       c.ball(x,136.6,.8,6,{hammer:{x,y:131.8},move:(b,t)=>{const q=at(t);b.x=x+Math.sin(q)*4.9;b.y=131.8+Math.cos(q)*4.9;}});
     }
-    c.hole(13,139.8,.45,2.3,24,['c','e']);
+    c.hole(13,139.8,.45,2.8,72,['c','e']);
     for(const x of [8.2,13,17.8]) c.bar(x,143.6,1,.14,0,{kick:12});
     /* 5: the big hole, with side winds that take turns blowing towards it */
-    c.hole(13,157,.95,6.2,30,['c','d','e']);
+    c.hole(13,157,.95,7.4,90,['c','d','e']);
     for(const [x,y] of [[8.6,152.6],[17.4,152.6],[7.5,161.6],[18.5,161.6]]) c.bar(x,y,.3,.3,Math.PI/4);
     c.ball(13,165.4,.8,8);
-    c.zones.push({x0:1.7,x1:7,y0:152.5,y1:163,ax:15,ay:-5,on:t=>Math.sin(t*1.25)>.2?1:0});
-    c.zones.push({x0:19,x1:24.3,y0:152.5,y1:163,ax:-15,ay:-5,on:t=>Math.sin(t*1.25)<-.2?1:0});
-    /* 6: the shutter bunches everyone up, then lets go */
-    for(const s of [-1,1]) c.bar(13+s*.82,173.6,.83,.16,0,{move:(b,t)=>{const u=t%5.2, k=u<1.5?Math.min(1,u/.15):Math.max(0,1-(u-1.5)/.25); b.x=13+s*(.82+1.6*k);}});
+    c.zones.push({x0:1.7,x1:8,y0:152.5,y1:163,ax:70,ay:-12,on:t=>Math.sin(t*1.25)>.2?1:0});
+    c.zones.push({x0:18,x1:24.3,y0:152.5,y1:163,ax:-70,ay:-12,on:t=>Math.sin(t*1.25)<-.2?1:0});
+    /* 6: the shutter bunches everyone up, then lets go. Its doors sit on springs: some rounds they sink and shoot everyone back up */
+    const q=c.spring={t:-1,dy:0,asked:false,x0:11.4,x1:14.6,y0:171,y1:173.9};
+    for(const s of [-1,1]) c.bar(13+s*.82,173.6,.83,.16,0,{spring:q,move:(b,t)=>{b.y=173.6+q.dy; const u=t%5.2, k=u<1.5?Math.min(1,u/.15):Math.max(0,1-(u-1.5)/.25); b.x=13+s*(.82+1.6*k);}});
     /* 7: a last hole hangs over the goal and takes whatever the paddle throws back up */
     tailPieces(c);
-    c.hole(15.3,g-8.3,.45,2.3,22,['d','e','e']);
+    c.hole(15.3,g-8.3,.45,2.8,66,['d','e','e']);
     return c;
   }
 };
@@ -271,10 +275,11 @@ class Sim{
   }
   animate(dt){
     this.t+=dt;
-    /* the last paddle speeds up and slows down so it can never juggle the same marbles in a steady loop;
-       when nothing has got through for a while it eases off */
+    /* the last paddles speed up and slow down so they can never juggle the same marbles in a steady loop;
+       when nothing has got through for a while they ease off */
     const ease=Math.max(.45,1-Math.max(0,this.quiet-8)*.06);
-    this.c.gate.spin=-1.9*ease*(1+.5*Math.sin(this.t*.83+this.phase)+.35*Math.sin(this.t*2.1+this.phase*2));
+    this.c.gates.forEach((b,i)=>{ b.spin=(i?1.9:-1.9)*ease*(1+.5*Math.sin(this.t*(i?.71:.83)+this.phase+i*2)+.35*Math.sin(this.t*(i?1.7:2.1)+this.phase*2+i)); });
+    this.coil(dt);
     for(const b of this.c.bars){
       if(b.off>0) b.off-=dt;
       if(b.move){ const {x,y,a}=b; b.move(b,this.t+this.phase); b.vx=(b.x-x)/dt; b.vy=(b.y-y)/dt; b.w=(b.a-a)/dt; if(Math.hypot(b.vx,b.vy)>60) b.vx=b.vy=b.w=0; }
@@ -287,6 +292,20 @@ class Sim{
     for(const h of this.c.holes) if(h.fed>0) h.fed-=dt;
     for(const k in this.c.exits){ const e=this.c.exits[k]; if(e.pop>0) e.pop-=dt; }
   }
+  coil(dt){ /* the shutter springs: sink for .55 s, then snap up */
+    const q=this.c.spring; if(!q) return;
+    const on=()=>this.m.filter(m=>!m.rank&&!m.hole&&m.x>q.x0&&m.x<q.x1&&m.y>q.y0&&m.y<q.y1), u=(this.t+this.phase)%5.2;
+    if(q.t<0){ /* decide once per round, when a marble has come to lie on the closed doors */
+      if(u<1.75) q.asked=false;
+      if(q.asked||u<2||u>4||!on().some(m=>m.y>172.9&&Math.abs(m.vy)<1.5)) return;
+      q.asked=true; if(this.rng()>.7) return; q.t=0; }
+    const before=q.t; q.t+=dt;
+    if(before<.55&&q.t>=.55){ const up=on(); /* the slight sideways push clears the bumper above */
+      for(const m of up){ m.vy=-19*(.85+this.rng()*.3); m.vx=(m.x<13?-1:1)*(1.2+this.rng()*2); m.restT=0; }
+      if(up.length) this.on('spring',up[0],up.length); }
+    const t=q.t; q.dy=t<.55?.5*Math.sin(t/.55*Math.PI/2):t<.62?.5-(t-.55)/.07*1.1:-.6*Math.exp(-(t-.62)*7)*Math.cos((t-.62)*26);
+    if(t>1.25){ q.t=-1; q.dy=0; }
+  }
   travel(dt){ /* marbles inside a hole */
     for(const m of this.m) if(m.hole&&(m.hole.t+=dt)>1.1){
       const {h,exit}=m.hole, a=this.rng()*TAU;
@@ -297,17 +316,19 @@ class Sim{
   step(dt){
     this.animate(dt); this.travel(dt);
     const c=this.c, goal=c.goal, rng=this.rng;
-    this.quiet=this.m.some(m=>!m.rank&&m.y>goal-10.5)?this.quiet+dt:0;
+    this.quiet=this.m.some(m=>!m.rank&&m.y>goal-DROP-10.5)?this.quiet+dt:0;
     const live=this.m.filter(m=>m.y<goal+5&&!m.hole);
     for(const m of live){
       m.vy+=11*dt; if(m.safe>0) m.safe-=dt;
       for(const z of c.zones) if(m.x>z.x0&&m.x<z.x1&&m.y>z.y0&&m.y<z.y1&&z.on(this.t)){m.vx+=z.ax*dt;m.vy+=z.ay*dt;}
-      /* each marble can be taken three times, so every race ends */
-      if(!m.rank&&m.eaten<3&&m.safe<=0) for(const h of c.holes){
+      /* after three times a marble is only ever sent forward, so every race ends */
+      if(!m.rank&&m.safe<=0) for(const h of c.holes){
+        const outs=m.eaten<3?h.outs:h.outs.filter(k=>c.exits[k].y>h.y); if(!outs.length) continue;
         const dx=m.x-h.x, dy=m.y-h.y, d=Math.hypot(dx,dy);
         if(d>=h.reach) continue;
-        if(d<h.r+.08){ m.eaten++; h.fed=.5; m.hole={h,t:0,a:Math.atan2(dy,dx),exit:c.exits[h.outs[Math.floor(rng()*h.outs.length)]]}; m.vx=m.vy=0; m.trail=[]; this.on('eat',m); break; }
-        const f=h.pull*(1-d/h.reach)*dt; m.vx+=(-dx-dy*.45)/d*f; m.vy+=(-dy+dx*.45)/d*f;
+        if(d<h.r+.08){ m.eaten++; h.fed=.5; m.hole={h,t:0,a:Math.atan2(dy,dx),exit:c.exits[outs[Math.floor(rng()*outs.length)]]}; m.vx=m.vy=0; m.trail=[]; this.on('eat',m); break; }
+        const n=1-d/h.reach, f=h.pull*n*dt, k=1-5*n*dt; /* drag makes marbles spiral in; the sideways share (.25) must stay low against it, or marbles circle forever */
+        m.vx=m.vx*k+(-dx-dy*.25)/d*f; m.vy=m.vy*k+(-dy+dx*.25)/d*f;
       }
       const v=Math.hypot(m.vx,m.vy); if(v>26){m.vx*=26/v;m.vy*=26/v;}
       m.x+=m.vx*dt; m.y+=m.vy*dt;
@@ -404,7 +425,7 @@ function refresh(){
   $('count').className='hint'+(bad?' bad':'');
   $('count').textContent=bad||`${r.people}명, 구슬 ${r.total}개`;
   $('go').disabled=!!bad; $('per').textContent=store.per; $('nthBox').hidden=store.rule!=='nth'; $('nth').max=r.total||1;
-  $('courseHint').textContent=store.course==='wild'?'블랙홀과 함정이 있는 긴 코스. 보통 1분 안팎입니다.':'장애물이 적은 짧은 코스. 보통 40초 안팎입니다.';
+  $('courseHint').textContent=store.course==='wild'?'블랙홀과 함정이 있는 긴 코스. 보통 1분 30초 안팎입니다.':'장애물이 적은 짧은 코스. 보통 50초 안팎입니다.';
   if(phase==='setup'){ sim=new Sim(r.marbles,{course:store.course,shock:store.shock}); total=r.total; }
   save(); return !bad;
 }
@@ -447,6 +468,7 @@ function happen(e,m,v){
   else if(e==='bump') play('bump',70,panOf(m),near(m));
   else if(e==='wave') play('wave',120,panOf(m),near(m));
   else if(e==='pad'){ play('pad',120,panOf(m),near(m)); call(`${josa(m.name,'이','가')} 점프대에 걸렸다!`,m.color); }
+  else if(e==='spring'){ play('spring',200,panOf(m),Math.max(.4,near(m)));if(!calm) shake=.3; if(phase==='race') call(v>1?`용수철이 구슬 ${v}개를 쏘아 올렸다!`:`${josa(m.name,'이','가')} 용수철에 튕겨 올라갔다!`,v>1?HOT:m.color); }
   else if(e==='eat'){ play('eat',160,panOf(m),Math.max(.4,near(m))); if(!calm) shake=.35; if(phase==='race') call(`${josa(m.name,'이','가')} 블랙홀에 빨려 들어갔다!`,m.color); }
   else if(e==='eject'){ play('eject',160,panOf(m),Math.max(.4,near(m)),v>0); const n=Math.round(Math.abs(v)); if(phase==='race') call(v>0?`${m.name}, ${n}m 앞으로 순간이동!`:`${m.name}, ${n}m 뒤로 끌려갔다!`,m.color); }
   else if(e==='goal') play('goal',60,m.rank-1);
@@ -489,7 +511,7 @@ function synth(ac){
   { const l=ac.createOscillator(), d=gain(70); l.frequency.value=.9; l.connect(d).connect(humF.frequency); l.start(); }
 
   const NOTES=[0,3,5,7,10,12,15,17,19,22], note=(n,base=220)=>base*Math.pow(2,n/12);
-  const LEVEL={hit:1.1,bump:1.35,pad:1.7,eat:1.6,eject:1.7,wave:1.1,goal:3.8,beat:1.3,launch:1.3,win:1.35,click:3.5};
+  const LEVEL={hit:1.1,bump:1.35,pad:1.7,spring:1.6,eat:1.6,eject:1.7,wave:1.1,goal:3.8,beat:1.3,launch:1.3,win:1.35,click:3.5};
   const fx={
     hum:v=>hum.gain.setTargetAtTime(v*.03,ac.currentTime,.15),
     /* glass-metal ping; harder hits ring higher */
@@ -498,6 +520,8 @@ function synth(ac){
     bump(pan,vol){ const to=bus(pan,vol,.25,.28), k=.9+Math.random()*.25; osc(to,{type:'sawtooth',a:2300*k,b:170*k,len:.15,peak:.2,filter:{a:6500,b:500,q:9}}); osc(to,{type:'square',a:1150*k,b:90*k,len:.12,peak:.07}); osc(to,{a:170,b:48,len:.16,peak:.42}); },
     /* charged launch */
     pad(pan,vol){ const to=bus(pan,vol,.35,.35); for(const d of [-9,9]) osc(to,{type:'sawtooth',a:140,b:1700,len:.34,attack:.02,peak:.14,detune:d,filter:{a:500,b:7000,q:8}}); osc(to,{a:90,b:360,len:.22,peak:.35}); [0,7,12].forEach((n,i)=>osc(to,{type:'triangle',a:note(n,880),len:.09,peak:.08,at:.16+i*.045})); },
+    /* metal coil let go: a thump, a shot upwards and a wobbling twang */
+    spring(pan,vol){ const to=bus(pan,vol,.4,.4); osc(to,{a:150,b:42,len:.2,peak:.5}); osc(to,{type:'sawtooth',a:170,b:2400,len:.3,attack:.01,peak:.14,filter:{a:600,b:8000,q:7}}); osc(to,{a:300,b:760,len:.6,peak:.2,fm:{ratio:.055,depth:.5,len:.6}}); osc(to,{a:610,b:1500,len:.45,peak:.07,fm:{ratio:1.5,depth:1.8,len:.3}}); },
     /* everything falls into the hole: bass drop, reversed air, warbling tail */
     eat(pan,vol){ const to=bus(pan,vol,.7,.2); osc(to,{a:210,b:26,len:1.05,attack:.03,peak:.6}); for(const d of [-18,0,18]) osc(to,{type:'sawtooth',a:620,b:34,len:.85,attack:.05,peak:.1,detune:d,filter:{a:3800,b:90,q:11}}); air(to,{len:.2,attack:.55,peak:.24,filter:{type:'bandpass',a:5200,b:260,q:2.4}}); osc(to,{a:1500,b:70,len:.7,peak:.07,fm:{ratio:.07,depth:.6,len:.7}}); },
     /* warp out: rising tear, then a spray of digital sparks */
@@ -540,9 +564,9 @@ function aim(){
   if(peek!==null) return {x:12.4,y:peek,h:24,w:22};
   if(phase==='setup'){ const rows=Math.ceil(sim.m.length/10); return {x:12.4,y:1.1-(rows-1)*.31,h:Math.max(4.5,rows*.62+3),w:8}; }
   if(phase==='over'&&!winner.rank) return {x:winner.x,y:winner.y,h:10,w:10};
-  const up=sim.m.filter(m=>!m.rank).sort((a,b)=>b.y-a.y), a=up[0]; const G=sim.c.goal; if(!a) return {x:15,y:G-4.5,h:10,w:10};
-  if(a.y>G-18.5){ const gx=15, gy=G-3.5, d=Math.hypot(a.x-gx,a.y-gy), x=(a.x+gx)/2, y=(Math.min(a.y,gy)+gy)/2-.6; let h=Math.max(7.5,Math.min(20,d*1.5+4));
-    const b=up[1]; if(sim.done.length+1===target-(store.rule==='last'?1:0)&&b&&b.y>G-14.5) h=Math.max(h,(gy-b.y)*1.3+4);
+  const up=sim.m.filter(m=>!m.rank).sort((a,b)=>b.y-a.y), a=up[0]; const G=sim.c.goal; if(!a) return {x:15,y:G-5.5,h:12,w:12};
+  if(a.y>G-DROP-18.5){ const gx=15, gy=G-DROP/2-3.5, d=Math.hypot(a.x-gx,a.y-gy), x=(a.x+gx)/2, y=(Math.min(a.y,gy)+gy)/2-.6; let h=Math.max(10,Math.min(20,d*1.5+4));
+    const b=up[1]; if(sim.done.length+1===target-(store.rule==='last'?1:0)&&b&&b.y>G-DROP-14.5) h=Math.max(h,(gy-b.y)*1.3+4);
     return {x,y,h,w:h*.95}; }
   const p=narrow()?.8:.55; return {x:a.x*p+12.4*(1-p),y:a.y+2,h:23,w:narrow()?18:17};
 }
@@ -563,8 +587,8 @@ function course(map,z=1,y0=-1e9,y1=1e9){
   if(!map) for(const q of C.zones){ if(!see((q.y0+q.y1)/2,(q.y1-q.y0)/2)) continue;
     const on=q.on(T), side=q.ax!==0, len=side?q.x1-q.x0:q.y1-q.y0, wide=side?q.y1-q.y0:q.x1-q.x0, dir=side?Math.sign(q.ax):Math.sign(q.ay), n=side?4:3;
     cx.strokeStyle='#16f4f4'; cx.lineWidth=.11;
-    for(let r=0;r<n;r++) for(let i=0;i<5;i++){ const u=((i/5+(on?T*.9:0)+r*.07)%1), p=dir>0?u:1-u, e=.32;
-      cx.globalAlpha=(on?.6:.1)*Math.sin(u*Math.PI); cx.beginPath();
+    for(let r=0;r<n;r++) for(let i=0;i<5;i++){ const u=((i/5+(on?T*(side?2.2:.9):0)+r*.07)%1), p=dir>0?u:1-u, e=.32;
+      cx.globalAlpha=(on?side?.95:.6:.1)*Math.sin(u*Math.PI); cx.beginPath();
       if(side){ const x=q.x0+p*len, y=q.y0+(r+.5)*wide/n; cx.moveTo(x-dir*e,y-e);cx.lineTo(x,y);cx.lineTo(x-dir*e,y+e); }
       else { const x=q.x0+(r+.5)*wide/n, y=q.y0+p*len; cx.moveTo(x-e,y-dir*e);cx.lineTo(x,y);cx.lineTo(x+e,y-dir*e); }
       cx.stroke(); } cx.globalAlpha=1; }
@@ -573,9 +597,11 @@ function course(map,z=1,y0=-1e9,y1=1e9){
     cx.strokeStyle='#fff'; cx.lineWidth=.07; cx.globalAlpha=.4+.6*p; cx.setLineDash([.28,.2]); cx.lineDashOffset=T*1.4; cx.beginPath(); cx.arc(e.x,e.y,.62,0,7); cx.stroke(); cx.setLineDash([]);
     if(p>0){ cx.globalAlpha=p; cx.lineWidth=.16*p; cx.beginPath(); cx.arc(e.x,e.y,.62+2.2*(1-p),0,7); cx.stroke(); } cx.globalAlpha=1; }
   cx.lineJoin='round'; path(C.left);neon();path(C.right);neon();for(const p of C.islands){path(p,true);neon();}
-  for(const b of C.bars){ if(!see(b.y,b.hw+1)) continue; const down=b.off>0; cx.save();cx.translate(b.x,b.y+(down?.35:0));cx.rotate(b.a); cx.globalAlpha=down?.25:1;
-    if(!map){cx.fillStyle=b.kick?'rgba(255,79,154,.13)':fine?'rgba(22,244,244,.07)':'rgba(22,244,244,.13)';for(let g=.27;g>.02;g*=fine&&!b.kick?.78:.6)cx.fillRect(-b.hw-g,-b.hh-g,2*(b.hw+g),2*(b.hh+g));}
-    cx.fillStyle=b.kick?HOT:'#16f4f4';cx.fillRect(-b.hw,-b.hh,2*b.hw,2*b.hh);cx.restore(); }
+  for(const b of C.bars) if(b.spring&&!map&&see(b.y,3)){ const hot=b.spring.t>=0&&b.spring.t<.75, top=b.y+b.hh, base=175.5; cx.lineJoin='round';
+    for(const [w,c] of [[.3,hot?'rgba(255,79,154,.3)':'rgba(255,79,154,.14)'],[.09,hot?'#ffd3e5':HOT]]){ cx.strokeStyle=c; cx.lineWidth=w; cx.beginPath(); cx.moveTo(b.x,top); for(let i=0;i<8;i++) cx.lineTo(b.x+(i%2?-1:1)*.42,top+(base-top)*(i+.5)/8); cx.lineTo(b.x,base); cx.moveTo(b.x-.6,base); cx.lineTo(b.x+.6,base); cx.stroke(); } }
+  for(const b of C.bars){ if(!see(b.y,b.hw+1)) continue; const down=b.off>0, pink=b.kick||b.spring; cx.save();cx.translate(b.x,b.y+(down?.35:0));cx.rotate(b.a); cx.globalAlpha=down?.25:1;
+    if(!map){cx.fillStyle=pink?'rgba(255,79,154,.13)':fine?'rgba(22,244,244,.07)':'rgba(22,244,244,.13)';for(let g=.27;g>.02;g*=fine&&!pink?.78:.6)cx.fillRect(-b.hw-g,-b.hh-g,2*(b.hw+g),2*(b.hh+g));}
+    cx.fillStyle=pink?HOT:'#16f4f4';cx.fillRect(-b.hw,-b.hh,2*b.hw,2*b.hh);cx.restore(); }
   for(const b of C.balls){ if(!see(b.y,b.r+1)) continue; const hit=Math.max(0,b.hot)/.18, r=b.r*(1+hit*.16);
     if(map){ cx.fillStyle=HOT; cx.beginPath(); cx.arc(b.x,b.y,r,0,7); cx.fill(); continue; }
     cx.fillStyle=`rgba(255,79,154,${.1+hit*.2})`; for(const g of [.5,.34,.2,.1]){cx.beginPath();cx.arc(b.x,b.y,r+g,0,7);cx.fill();}
@@ -635,7 +661,7 @@ function draw(dt){
 function advance(dt){
   if(phase==='setup'){ if(dt) sim.animate(dt); return; }
   let k=speed;
-  if(phase==='race'&&slowLeft>0){ const need=target-(store.rule==='last'?1:0)-sim.done.length; if(need===1&&sim.m.some(m=>!m.rank&&m.y>sim.c.goal-4.5)){k=.4;slowLeft-=dt; const n=performance.now(); if(n-beatAt>760){beatAt=n;play('beat',0);}} }
+  if(phase==='race'&&slowLeft>0){ const need=target-(store.rule==='last'?1:0)-sim.done.length; if(need===1&&sim.m.some(m=>!m.rank&&m.y>sim.c.goal-DROP-4.5)){k=.4;slowLeft-=dt; const n=performance.now(); if(n-beatAt>760){beatAt=n;play('beat',0);}} }
   if(phase==='over'&&performance.now()-decided<2500) k=.4;
   for(acc+=dt*k;acc>=DT;acc-=DT){ sim.step(DT);
     if(phase==='race'){ const d=sim.done.length;
