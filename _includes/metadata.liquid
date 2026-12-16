@@ -1,4 +1,4 @@
-{% comment %} Copied from al_folio_core 1.0.15; changed only to add the affiliation to the home page title and to describe the person for search engines. {% endcomment %}
+{% comment %} Copied from al_folio_core 1.0.15; changed only to add the affiliation to the home page title and to describe the site and the person for search engines. {% endcomment %}
 {% if site.enable_google_verification or site.enable_bing_verification %}
   <!-- Website verification -->
   {% if site.enable_google_verification %}
@@ -84,9 +84,20 @@
 {% endif %}
 
 {% if page.url == '/' %}
-  <!-- Who this page is about, for search engines (schema.org) -->
   {% assign social = site.data.socials %}
   {% capture plain_name %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+  <!-- Site name shown in search results -->
+  <meta property="og:site_name" content="{{ plain_name }}">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ plain_name | jsonify }},
+      "alternateName": [{{ author_name | jsonify }}, {{ site.name_ko | jsonify }}, {{ site.url | remove: 'https://' | jsonify }}],
+      "url": {{ '/' | absolute_url | jsonify }}
+    }
+  </script>
+  <!-- Who this page is about, for search engines (schema.org) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
