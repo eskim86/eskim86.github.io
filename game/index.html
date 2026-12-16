@@ -101,7 +101,7 @@ form .go{position:sticky;bottom:-24px;z-index:1}
 
 <aside class="dock" id="dock">
   <h1>구슬 복불복</h1>
-  <p class="ver">버전 7</p>
+  <p class="ver">버전 8</p>
   <form id="form">
     <div class="field">
       <label for="names">참가자</label>
@@ -217,7 +217,15 @@ const COURSES={
     /* 1: the split near the top. The left branch leads past the first hole */
     c.hole(3.3,22.4,.42,2.3,60,['a','a','b']);
     c.hole(4,47,.5,3.2,72,['a','b']);
-    c.ball(15.3,48,.6,7);
+    c.ball(2.5,50.7,.45,7); c.ball(5.5,50.7,.45,7);
+    /* right branch: three bumpers over a pair of pinball flippers that flick in turn */
+    c.ball(15.3,43.2,.6,7.5); c.ball(13.9,46.4,.5,7); c.ball(16.7,46.4,.5,7);
+    for(const s of [-1,1]) c.bar(15.3+s*3,51.2,1.25,.14,0,{flip:true,px:15.3+s*3,py:51.2,hot:0,move:(b,t)=>{
+      const u=(t+(s>0?1.2:0))%2.4, k=u<.1?u/.1:u<.3?1:u<.6?1-(u-.3)/.3:0, q=.45-.95*k;
+      b.a=-s*q; b.x=b.px-s*Math.cos(q)*1.25; b.y=b.py+Math.sin(q)*1.25; }});
+    /* below the split: a turning drum with three gaps and a bumper inside, like a lottery machine */
+    for(let i=0;i<9;i++) if(i%3) c.bar(15.3,57.5,.9,.12,0,{move:(b,t)=>{const a=t*.95+i*TAU/9; b.x=15.3+Math.cos(a)*2.5; b.y=57.5+Math.sin(a)*2.5; b.a=a+Math.PI/2;}});
+    c.ball(15.3,57.5,.5,6.5);
     /* 2: bumper hall around a hole, then two windmills */
     for(const [x,y,r] of [[6,82,.8],[13,81.6,.8],[20,82,.8],[3.9,86.5,.7],[9.2,86,.8],[16.8,86,.8],[22.1,86.5,.7],[6.4,91,.8],[19.6,91,.8]]) c.ball(x,y,r,8.5);
     c.hole(13,89.8,.6,4.3,78,['a','c','c']);
@@ -357,6 +365,7 @@ class Sim{
         else{nx=0;ny=Math.sign(ly)||1;depth=R+b.hh-Math.abs(ly);}
         const wx=px*co-py*s, wy=px*s+py*co;
         this.push(m,nx*co-ny*s,nx*s+ny*co,depth,b.vx-b.w*wy,b.vy+b.w*wx,.45);
+        if(b.flip&&(b.hot||0)<this.t&&Math.abs(b.w)>5&&m.vy<-6){ b.hot=this.t+.5; this.on('flip',m); }
         if(b.kick&&dy<0){ m.vy=-b.kick*(.8+rng()*.4); m.vx+=(rng()-.5)*9; b.off=2.4; this.on('pad',m); }
       }
       for(const b of c.balls){
@@ -471,6 +480,7 @@ function happen(e,m,v){
   else if(e==='bump') play('bump',70,panOf(m),near(m));
   else if(e==='wave') play('wave',120,panOf(m),near(m));
   else if(e==='pad'){ play('pad',120,panOf(m),near(m)); call(`${josa(m.name,'이','가')} 점프대에 걸렸다!`,m.color); }
+  else if(e==='flip'){ play('pad',120,panOf(m),near(m)); if(phase==='race') call(`${josa(m.name,'이','가')} 플리퍼에 맞고 날아올랐다!`,m.color); }
   else if(e==='spring'){ play('spring',200,panOf(m),Math.max(.4,near(m)));if(!calm) shake=.3; if(phase==='race') call(v>1?`용수철이 구슬 ${v}개를 쏘아 올렸다!`:`${josa(m.name,'이','가')} 용수철에 튕겨 올라갔다!`,v>1?HOT:m.color); }
   else if(e==='eat'){ play('eat',160,panOf(m),Math.max(.4,near(m))); if(!calm) shake=.35; if(phase==='race') call(`${josa(m.name,'이','가')} 블랙홀에 빨려 들어갔다!`,m.color); }
   else if(e==='eject'){ play('eject',160,panOf(m),Math.max(.4,near(m)),v>0); const n=Math.round(Math.abs(v)); if(phase==='race') call(v>0?`${m.name}, ${n}m 앞으로 순간이동!`:`${m.name}, ${n}m 뒤로 끌려갔다!`,m.color); }
@@ -602,9 +612,10 @@ function course(map,z=1,y0=-1e9,y1=1e9){
   cx.lineJoin='round'; path(C.left);neon();path(C.right);neon();for(const p of C.islands){path(p,true);neon();}
   for(const b of C.bars) if(b.spring&&!map&&see(b.y,3)){ const hot=b.spring.t>=0&&b.spring.t<.75, top=b.y+b.hh, base=175.5; cx.lineJoin='round';
     for(const [w,c] of [[.3,hot?'rgba(255,79,154,.3)':'rgba(255,79,154,.14)'],[.09,hot?'#ffd3e5':HOT]]){ cx.strokeStyle=c; cx.lineWidth=w; cx.beginPath(); cx.moveTo(b.x,top); for(let i=0;i<8;i++) cx.lineTo(b.x+(i%2?-1:1)*.42,top+(base-top)*(i+.5)/8); cx.lineTo(b.x,base); cx.moveTo(b.x-.6,base); cx.lineTo(b.x+.6,base); cx.stroke(); } }
-  for(const b of C.bars){ if(!see(b.y,b.hw+1)) continue; const down=b.off>0, pink=b.kick||b.spring; cx.save();cx.translate(b.x,b.y+(down?.35:0));cx.rotate(b.a); cx.globalAlpha=down?.25:1;
+  for(const b of C.bars){ if(!see(b.y,b.hw+1)) continue; const down=b.off>0, pink=b.kick||b.spring||b.flip; cx.save();cx.translate(b.x,b.y+(down?.35:0));cx.rotate(b.a); cx.globalAlpha=down?.25:1;
     if(!map){cx.fillStyle=pink?'rgba(255,79,154,.13)':fine?'rgba(22,244,244,.07)':'rgba(22,244,244,.13)';for(let g=.27;g>.02;g*=fine&&!pink?.78:.6)cx.fillRect(-b.hw-g,-b.hh-g,2*(b.hw+g),2*(b.hh+g));}
-    cx.fillStyle=pink?HOT:'#16f4f4';cx.fillRect(-b.hw,-b.hh,2*b.hw,2*b.hh);cx.restore(); }
+    cx.fillStyle=pink?HOT:'#16f4f4';cx.fillRect(-b.hw,-b.hh,2*b.hw,2*b.hh);cx.restore();
+    if(b.flip&&!map){ cx.fillStyle='#ffd3e5'; cx.beginPath(); cx.arc(b.px,b.py,.24,0,7); cx.fill(); } }
   for(const b of C.balls){ if(!see(b.y,b.r+1)) continue; const hit=Math.max(0,b.hot)/.18, r=b.r*(1+hit*.16);
     if(map){ cx.fillStyle=HOT; cx.beginPath(); cx.arc(b.x,b.y,r,0,7); cx.fill(); continue; }
     cx.fillStyle=`rgba(255,79,154,${.1+hit*.2})`; for(const g of [.5,.34,.2,.1]){cx.beginPath();cx.arc(b.x,b.y,r+g,0,7);cx.fill();}
