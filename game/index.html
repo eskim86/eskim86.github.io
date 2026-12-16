@@ -101,7 +101,7 @@ form .go{position:sticky;bottom:-24px;z-index:1}
 
 <aside class="dock" id="dock">
   <h1>구슬 복불복</h1>
-  <p class="ver">버전 6 (용수철)</p>
+  <p class="ver">버전 7</p>
   <form id="form">
     <div class="field">
       <label for="names">참가자</label>
@@ -396,8 +396,11 @@ class Sim{
 const $=id=>document.getElementById(id), root=document.body;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY='marble-bokbulbok-v1', MAX=100, DT=1/240;
-const store={course:'wild',names:'사과\n포도\n딸기\n수박\n참외',per:2,rule:'last',nth:3,stake:'',shock:true,sound:true,log:[]};
+const FRUIT='사과\n포도\n딸기\n수박\n참외';
+const store={course:'wild',names:FRUIT,per:2,rule:'last',nth:3,stake:'',shock:true,sound:true,log:[]};
 try{Object.assign(store,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{}
+/* an earlier example list, left in saved settings, is replaced */
+if([...String(store.names)].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7)===1704687165) store.names=FRUIT;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch{}};
 
 /* ---------- participants ---------- */
